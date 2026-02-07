@@ -1,0 +1,42 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article>
+    <h2>{{ post.title }}</h2>
+    <p>
+        Автор: {{ post.author.username }} |
+        {{ post.created_at|date:"d.m.Y H:i" }}
+    </p>
+    <p>{{ post.text }}</p>
+</article>
+
+<hr>
+
+<h3>Коментарі</h3>
+
+{% for comment in comments %}
+    <div class="comment">
+        <strong>{{ comment.author.username }}</strong>
+        ({{ comment.created_at|date:"d.m.Y H:i" }})
+        <p>{{ comment.text }}</p>
+    </div>
+{% empty %}
+    <p>Коментарів ще немає.</p>
+{% endfor %}
+
+<hr>
+
+{% if user.is_authenticated %}
+    <h3>Додати коментар</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Надіслати</button>
+    </form>
+{% else %}
+    <p>Увійдіть, щоб залишити коментар.</p>
+{% endif %}
+
+{% endblock %}

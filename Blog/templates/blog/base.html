@@ -1,0 +1,74 @@
+{% load cache %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Блог{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            padding: 15px;
+        }
+        .container {
+            display: flex;
+            margin: 20px;
+        }
+        .content {
+            flex: 3;
+            background: #fff;
+            padding: 20px;
+        }
+        .sidebar {
+            flex: 1;
+            margin-left: 20px;
+            background: #eee;
+            padding: 15px;
+        }
+        a {
+            color: #333;
+            text-decoration: none;
+        }
+        .post {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .comment {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Навчальний блог</h1>
+</header>
+
+<div class="container">
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% cache 600 sidebar %}
+    <aside class="sidebar">
+        <h3>Про блог</h3>
+        <p>Простий Django-блог з кешуванням.</p>
+
+        <h4>Навігація</h4>
+        <ul>
+            <li><a href="{% url 'post_list' %}">Всі пости</a></li>
+        </ul>
+    </aside>
+    {% endcache %}
+</div>
+
+</body>
+</html>
